@@ -1,6 +1,30 @@
 import { getData } from "./quizData.js";
 import { updateData } from "./utils.js";
 
+// =============================
+// Check & Limit API Usage (Max 50 times)
+// =============================
+let apiCallCount = 0; // kitni baar API call hua uska counter
+
+function checkQuota() {
+  if (apiCallCount >= 50) {
+    // maan lo free limit 50 requests ka hai
+
+    alert("❌ API free limit khatam ho gayi!");
+    return false; // function rok do
+  }
+  apiCallCount++; // ek aur request ho gayi
+  return true;
+}
+
+// // =============================
+// // State Variables
+// // =============================
+let correct = 0;
+let wrong = 0;
+let skipped = 0;
+let userAnswer = [];
+
 //////////////////////---------DOM---------///////////////////////////////////
 // 🎯 Main Sections
 const spinnerSection = document.querySelector(".loading-spinner");
@@ -41,6 +65,8 @@ let currentIndex = 0;
 let currentQuiz = null;
 
 async function initQuiz() {
+  if (!checkQuota()) return; //Agar quota cross ho gaya toh yahi function stop kar do. // agar limit cross ho gayi toh yahi se exit
+
   spinnerSection.style.display = "block";
   quizData = await getData(
     quizTopicInput,
@@ -69,15 +95,6 @@ async function initQuiz() {
     correct
   );
 }
-
-// // =============================
-// // State Variables
-// // =============================
-let score = 0;
-let correct = 0;
-let wrong = 0;
-let skipped = 0;
-let userAnswer = [];
 
 // =============================
 // button events
@@ -160,7 +177,7 @@ let userAnswer = [];
       resetColor();
       resetOutput();
       quizTopicInput.value = "";
-      quizQuestionCountInput.value = "";
+      quizQuestionCountInput.value = 5;
       resultSection.hidden = true; //hide
       startSection.hidden = false;
     }
