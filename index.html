@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Quiz App</title>
+  </head>
+  <body>
+    <main>
+      <section class="loading-spinner">
+        <!-- Loading Spinner -->
+        <div class="quiz-loading">
+          <div class="quiz-loading-spinner"></div>
+        </div>
+      </section>
+
+      <section class="quiz-start-section">
+        <div class="quiz-form-container">
+          <h1 class="quiz-heading">AI Quiz Generator</h1>
+
+          <label for="quiz-topic-input">Quiz Topic</label>
+          <input
+            type="text"
+            id="quiz-topic-input"
+            class="quiz-input"
+            placeholder="Type any topic you like"
+            required
+          />
+
+          <label for="quiz-difficult-select">Quiz Difficulty</label>
+          <select id="quiz-difficult-select" class="quiz-select">
+            <option value="easy">easy</option>
+            <option value="medium">medium</option>
+            <option value="hard">hard</option>
+          </select>
+
+          <label for="quiz-question-count">Number of Question (1-25)</label>
+          <input
+            type="number"
+            id="quiz-question-count"
+            min="1"
+            max="25"
+            value="5"
+            required
+          />
+
+          <button id="quiz-start-button" type="button">Start Quiz</button>
+        </div>
+      </section>
+
+      <section class="quiz-section" hidden>
+        <div class="quiz-info">
+          <div id="quiz-progress-left">Question 2 of 5</div>
+          <div id="quiz-progress-right">Score: 1/1</div>
+        </div>
+        <div class="quiz-question">Question</div>
+
+        <div class="quiz-options">
+          <div class="quiz-option" data-option="1">Option A</div>
+          <div class="quiz-option" data-option="2">Option B</div>
+          <div class="quiz-option" data-option="3">Option C</div>
+          <div class="quiz-option" data-option="4">OPtion D</div>
+        </div>
+
+        <div class="quiz-navigation">
+          <button id="quiz-prev-button">Previous</button>
+          <button id="quiz-next-button">Next</button>
+        </div>
+      </section>
+
+      <section class="quiz-result" hidden>
+        <h2 id="quiz-result-title">You did it! Quiz finished 🎉</h2>
+
+        <div class="quiz-summary">
+          <div class="quiz-score">
+            <div class="item-title">Score:</div>
+            <div class="item-value" id="quiz-score-value">4/10</div>
+          </div>
+
+          <div class="quiz-accuracy">
+            <div class="item-title">Accuracy:</div>
+            <div class="item-value" id="quiz-accuracy-value">40%</div>
+          </div>
+
+          <div class="quiz-breakdown">
+            <div class="breakdown-item">
+              <div class="item-title">Correct:</div>
+              <div class="item-value" id="quiz-correct-value">4</div>
+            </div>
+            <div class="breakdown-item">
+              <div class="item-title">Wrong:</div>
+              <div class="item-value" id="quiz-wrong-value">4</div>
+            </div>
+            <div class="breakdown-item">
+              <div class="item-title">Skipped:</div>
+              <div class="item-value" id="quiz-skipped-value">4</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="quiz-reset-btn">Reset</button>
+          <button id="quiz-tryagain-btn">Try Again</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

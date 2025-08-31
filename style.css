@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+html {
+  font-size: 62.5%;
+}
+body {
+  font-size: 1.6rem;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 10px;
+}
+
+main {
+  width: 350px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* SECTION-1  => loading-spinner */
+/* Overlay: sirf background + hidden by default */
+/* Overlay ka matlab hota hai kisi cheez ke upar ek aur layer (parat) daal dena. */
+/* Overlay = ek extra transparent layer jo main content ke upar aa kar focus change kar deti hai. */
+.loading-spinner {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
+
+/* Centering container */
+.quiz-loading {
+  height: 100%; /* overlay jitna height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.quiz-loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #ddd;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SECTION-2  => quiz-start-section*/
+.quiz-start-section {
+  width: 100%;
+  border: 1px solid black;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+.quiz-heading {
+  text-align: center;
+  padding: 1rem 0 2rem 0;
+}
+.quiz-form-container {
+  padding: 0.5rem 2rem;
+}
+
+#quiz-topic-input,
+#quiz-difficult-select,
+#quiz-question-count {
+  width: 100%;
+  padding: 0.5rem;
+  outline: none;
+}
+
+.quiz-form-container input,
+.quiz-form-container select,
+.quiz-form-container button {
+  display: block; /* ek ek line me aayenge */
+  width: 100%; /* (optional) form elements full width ho jaye */
+  margin-bottom: 2rem; /* sirf in elements ke neeche gap */
+}
+
+.quiz-form-container label {
+  display: block; /* label alag line me aayega */
+  margin-bottom: 0.5rem; /* chhota sa gap input ke upar */
+  font-size: 1.5rem;
+}
+
+#quiz-start-button {
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  display: block;
+  margin-inline: auto; /* button ko center kar dega */
+  width: auto; /* button apne content ke hisaab se ho */
+  /* color: #dc143c; */
+}
+
+/* SECTION-3 */
+
+.quiz-section {
+  width: 100%;
+  border: 1px solid black;
+  border-radius: 15px;
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.quiz-info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.3rem;
+  margin-bottom: 2.5rem;
+}
+.quiz-question,
+.quiz-options {
+  margin-bottom: 2rem;
+}
+
+.quiz-option {
+  border: 1px solid black;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+.quiz-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quiz-navigation button {
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+}
+
+/* SECTION-4  => quiz-result */
+.quiz-result {
+  width: 100%;
+  border: 1px solid black;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.quiz-result h2 {
+  margin-bottom: 2rem;
+}
+.quiz-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch; /* 🔑 child ki height parent ke equal ho jayegi */
+  height: 100px; /* 👈 example: parent ki fixed height */
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+.quiz-score,
+.quiz-accuracy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+.quiz-score,
+.quiz-accuracy,
+.quiz-breakdown {
+  flex: 1; /* width bhi equally divide ho jayegi */
+  padding: 1rem;
+  border: 1px solid red;
+  border-radius: 5px;
+}
+
+.quiz-breakdown {
+  display: flex;
+  flex-direction: column; /* vertical me arrange hoga */
+  justify-content: space-between; /* top, middle, bottom me space */
+  height: 100%; /* parent ke height ke equal */
+}
+.breakdown-item {
+  flex: 1; /* har item equal height lega */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quiz-score .item-title,
+.quiz-accuracy .item-title {
+  margin-bottom: 0.8rem;
+}
+.item-title {
+  font-size: 1.4rem;
+}
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quiz-actions button {
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+}
+
+/* =============================
+// // quiz correct style
+ ============================= */
+.correctOption {
+  background: darkseagreen;
+  color: white;
+}
+
+/* =============================
+// // quiz wrong style
+ ============================= */
+.wrongOption {
+  color: white;
+  background: #d69595;
+}
